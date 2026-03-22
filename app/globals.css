@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-app: var(--app-background);
+  --color-panel: var(--panel);
+  --color-panel-muted: var(--panel-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-accent: var(--accent);
+  --color-glow: var(--glow);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --font-display: var(--font-display-stack);
+  --radius-shell: var(--radius-shell);
+  --radius-panel: var(--radius-panel);
+  --shadow-shell: var(--shadow-shell);
+  --shadow-panel: var(--shadow-panel);
+  --shadow-glow: var(--shadow-glow);
+  --tracking-tightest: -0.06em;
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 120rem;
+}
+
+:root {
+  color-scheme: dark;
+  --app-background: oklch(0.17 0.018 235);
+  --panel: oklch(0.24 0.022 236 / 0.88);
+  --panel-muted: oklch(0.28 0.018 232 / 0.72);
+  --line: oklch(0.46 0.02 230 / 0.28);
+  --line-strong: oklch(0.62 0.05 217 / 0.5);
+  --ink: oklch(0.95 0.01 95);
+  --ink-muted: oklch(0.78 0.018 230);
+  --brand: oklch(0.76 0.15 78);
+  --brand-strong: oklch(0.68 0.18 72);
+  --accent: oklch(0.72 0.11 205);
+  --glow: oklch(0.82 0.08 170 / 0.2);
+  --danger: oklch(0.66 0.18 26);
+  --font-sans-stack: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display-stack: "Avenir Next Condensed", "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono-stack: "SFMono-Regular", "IBM Plex Mono", "Consolas", monospace;
+  --radius-shell: 1.75rem;
+  --radius-panel: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-shell: 0 30px 80px rgba(4, 10, 24, 0.45);
+  --shadow-panel: 0 24px 60px rgba(3, 8, 20, 0.28);
+  --shadow-glow: 0 0 0 1px rgba(141, 198, 255, 0.08), 0 0 80px rgba(82, 194, 255, 0.08);
+  --grid-gap: clamp(1rem, 0.8rem + 0.9vw, 1.75rem);
+  --content-width: min(92rem, calc(100vw - 2rem));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(255, 199, 92, 0.16), transparent 24%),
+    radial-gradient(circle at 85% 15%, rgba(74, 185, 255, 0.18), transparent 28%),
+    linear-gradient(180deg, #141a2a 0%, #0f1420 52%, #0b1018 100%);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  color: var(--ink);
+  background: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand) 40%, white 10%);
+  color: #08101a;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 92%);
+  opacity: 0.45;
+}

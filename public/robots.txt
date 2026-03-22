@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aliefe.github.io/kilo-dashboard/sitemap.xml
